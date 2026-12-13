@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------------------
+# Dieses Repository veröffentlicht ausschließlich die Website.
+# Alles andere (Notizen, Recherche, Backups, exportierte Eingaben) bleibt lokal.
+#
+# Whitelist: Erst wird alles ignoriert, dann werden nur die Dateien
+# freigegeben, die online gehen sollen. Neue Dateien (z. B. Bilder) müssen
+# hier ergänzt werden, sonst nimmt Git sie nicht auf.
+# ---------------------------------------------------------------------------
+/*
+!.gitignore
+!.nojekyll
+!index.html
+!Abfindungs-Rechner.html
+!abfindung-config.js
+!README.md
+!LICENSE
+
+# Typischer System- und Editor-Kram (zur Sicherheit)
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
