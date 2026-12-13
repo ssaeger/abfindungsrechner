@@ -136,22 +136,19 @@ Die Seite zeigt den geladenen Rechtsstand oben im Kopf an. Fehlt
 
 ### Lizenz
 
-Es ist noch keine Lizenz gesetzt. Ohne Lizenz darf niemand den Code
-weiterverwenden, auch wenn er öffentlich sichtbar ist („All rights reserved“).
+Dieses Projekt ist zweifach lizenziert:
 
-Empfehlung für dieses Projekt:
+- **Code** (`index.html`, `abfindung-config.js`): **MIT** – siehe
+  [`LICENSE`](LICENSE). Erlaubt Nutzung, Veränderung und Weitergabe, auch
+  kommerziell, verlangt nur den Copyright-Hinweis und schließt die
+  Gewährleistung aus.
+- **Inhaltliche Texte, Erklärungen und Tabellen**: **CC BY 4.0** – erlaubt
+  Zitieren und Weiterverwenden mit Quellenangabe
+  (<https://creativecommons.org/licenses/by/4.0/deed.de>).
 
-- **Code (`index.html`, `abfindung-config.js`): MIT.** Kurz, allseits
-  verstanden, erlaubt Nutzung, Veränderung und Weitergabe – auch kommerziell –
-  verlangt nur Namensnennung und schließt Gewährleistung aus. Datei `LICENSE`
-  anlegen.
-- **Texte/Erklärungen (Inhalte der Seite): CC BY 4.0.** Erlaubt Zitieren und
-  Weiterverwenden mit Quellenangabe. Wer Bearbeitungen ebenfalls offen halten
-  will, nimmt CC BY-SA 4.0.
-- Einfachste Variante: nur MIT für das ganze Repository, mit dem Hinweis im
-  README, dass die Erklärungen zusätzlich unter CC BY 4.0 stehen. Nicht
-  empfehlenswert für Code ist CC BY-NC („nicht kommerziell“): Das ist keine
-  Open-Source-Lizenz und macht die Weiterverwendung unnötig kompliziert.
+Der Lizenzhinweis steht auch am Ende der Website. Wer die Inhalte übernimmt,
+sollte als Quelle diese Seite bzw. das Repository nennen. Gesetzestexte und
+amtliche Bekanntmachungen sind nach § 5 UrhG ohnehin gemeinfrei.
 
-Gesetzestexte selbst sind keine geschützten Werke (§ 5 UrhG) und können
-unabhängig davon zitiert werden.
+Wenn du den Copyright-Namen in `LICENSE` ändern willst (derzeit `ssaeger`),
+einfach die erste Zeile anpassen.
