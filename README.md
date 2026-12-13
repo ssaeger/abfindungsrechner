@@ -117,6 +117,22 @@ Die Seite zeigt den geladenen Rechtsstand oben im Kopf an. Fehlt
 - Bei Gesetzesänderungen: `abfindung-config.js` pflegen und den Rechtsstand
   (`stand`) aktualisieren.
 
+### Quellen und fremde Inhalte
+
+- Die Website **verlinkt** Gesetze, amtliche Veröffentlichungen und
+  Fachbeiträge (u. a. Der Privatier). Verlinken ist urheberrechtlich
+  unproblematisch; die Erklärungen im Rechner sind eigene Formulierungen.
+- **Keine wörtlichen Übernahmen:** Stichproben (Vergleich der Texte mit den
+  verlinkten Artikeln) zeigen keine gemeinsamen Wortfolgen. Rechengrößen,
+  Fristen und Verfahrensabläufe sind Tatsachen und nicht geschützt;
+  Gesetzestexte sind nach § 5 UrhG gemeinfrei.
+- Wenn künftig Passagen übernommen werden: nur als kurzes Zitat mit
+  Quellenangabe (§ 51 UrhG) und nicht als Ersatz für eigene Darstellung.
+- Keine Logos oder Grafiken Dritter verwenden, die eine Partnerschaft
+  suggerieren. Namensnennung als Quelle ist zulässig.
+- Der Hinweis im Rechner („Alle Quellen“) stellt klar, dass verlinkte Seiten
+  Angebote Dritter sind.
+
 ### Repository
 
 - `.gitignore` ist eine Whitelist: Nur die oben genannten Dateien dürfen ins
