@@ -98,12 +98,9 @@ Die Seite zeigt den geladenen Rechtsstand oben im Kopf an. Fehlt
 - **Keine Datenübertragung:** Alle Eingaben bleiben im Browser
   (`localStorage` auf dem Gerät der Nutzer). Es gibt keine Formulare, die etwas
   versenden.
-- **Google Fonts:** Die Seite lädt zwei Schriftarten von `fonts.googleapis.com`.
-  Dabei wird die IP-Adresse an Google übertragen. Das ist rechtlich
-  umstritten (LG München I, 20.01.2022, 3 O 17493/20). Wer das vermeiden will,
-  entfernt die beiden `<link>`-Zeilen für Google Fonts im `<head>` – die
-  Gestaltung fällt dann auf die im CSS hinterlegten Systemschriften zurück.
-  Sauberer ist Self-Hosting der Schriftdateien.
+- **Keine externen Ressourcen:** Schriften, Styles und Skripte liegen alle im
+  Projekt; es werden keine Schriftarten, CDNs oder Analyse-Dienste von Dritten
+  geladen. Die Seite ist damit auch offline vollständig nutzbar.
 - **Cookies/Tracking:** keine vorhanden, daher ist kein Cookie-Banner nötig.
 - **Impressum/Datenschutzerklärung:** Bei einer rein privaten, nicht
   kommerziellen Seite ohne Einnahmen ist ein Impressum in der Regel nicht
@@ -140,7 +137,21 @@ Die Seite zeigt den geladenen Rechtsstand oben im Kopf an. Fehlt
 ### Lizenz
 
 Es ist noch keine Lizenz gesetzt. Ohne Lizenz darf niemand den Code
-weiterverwenden, auch wenn er öffentlich sichtbar ist. Wenn andere den Rechner
-nutzen oder forken dürfen sollen, ist z. B. MIT eine einfache Wahl (Datei
-`LICENSE` anlegen). Für die enthaltenen Erklärungen kann zusätzlich eine
-Creative-Commons-Lizenz (z. B. CC BY 4.0) sinnvoll sein.
+weiterverwenden, auch wenn er öffentlich sichtbar ist („All rights reserved“).
+
+Empfehlung für dieses Projekt:
+
+- **Code (`index.html`, `abfindung-config.js`): MIT.** Kurz, allseits
+  verstanden, erlaubt Nutzung, Veränderung und Weitergabe – auch kommerziell –
+  verlangt nur Namensnennung und schließt Gewährleistung aus. Datei `LICENSE`
+  anlegen.
+- **Texte/Erklärungen (Inhalte der Seite): CC BY 4.0.** Erlaubt Zitieren und
+  Weiterverwenden mit Quellenangabe. Wer Bearbeitungen ebenfalls offen halten
+  will, nimmt CC BY-SA 4.0.
+- Einfachste Variante: nur MIT für das ganze Repository, mit dem Hinweis im
+  README, dass die Erklärungen zusätzlich unter CC BY 4.0 stehen. Nicht
+  empfehlenswert für Code ist CC BY-NC („nicht kommerziell“): Das ist keine
+  Open-Source-Lizenz und macht die Weiterverwendung unnötig kompliziert.
+
+Gesetzestexte selbst sind keine geschützten Werke (§ 5 UrhG) und können
+unabhängig davon zitiert werden.
