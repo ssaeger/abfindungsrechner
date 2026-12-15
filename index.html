@@ -981,6 +981,8 @@ details.exp .expbody{display:grid;gap:12px}
         }
         if (s_ === 'stud' && studKvAt(t)) { sum += kvW(p) * (studBed * (0.7 * R.kv + inp.zusatz) + studBed * (R.pv + kl)); continue; }
         if (agentur(s_) || s_ === 'wgd' || s_ === 'midi') continue;
+        // Manuelle Ruhenszeitbeiträge auch in der Beitragsgrundlage der KV-Vorauszahlung (Dreifachgrenze) ansetzen.
+        if (kvRuhenManuell && s_ === 'ruhens' && ruhenKvMonate > 0) { sum += kvManGesamt * kvW(p) / ruhenKvMonate; continue; }
         const gzS = s_ === 'gz' || s_ === 'gz2', sb = selbstAt(p.mid) + (gzS ? gzGew + (s_ === 'gz' ? algAmt : 0) : 0), inc = kvKapAt(t) + (gzS ? 0 : minij) + sb, incFam = Math.max(0, Kyear / 12 - R.famWK / 12) + minij + sb;
         if (!gzS && married && inp.spouseGkv && !selbstHauptAt(p.mid) && !famBlockedAt(p.mid) && incFam <= (minij > 0 ? R.minijobGrenze : R.familienGrenze)) continue;
         const base = Math.min(R.bbgKV, Math.max(R.bezug / 3, inc + (abfKvAt(s_, p.mid) ? Math.min(letzterMonatsbetrag, R.bbgKV) : 0)));
