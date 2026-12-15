@@ -91,7 +91,7 @@ window.ABF_CONFIG = {
     },
 
     2027: {
-      status: 'Sozialversicherung: Sozialversicherungsrechengrößen-Verordnung 2027, Bundesrat hat am 20.11.2026 zugestimmt (Verkündung im Bundesgesetzblatt stand am 22.11.2026 noch aus), gilt ab 01.01.2027. Steuertarif und Pauschbeträge wie 2026. Kinderlosenzuschlag Pflegeversicherung 0,9 % aus dem Regierungsentwurf PNOG (noch nicht beschlossen).',
+      status: 'Sozialversicherung: Sozialversicherungsrechengrößen-Verordnung 2027, Bundesrat hat am 20.11.2026 zugestimmt (Verkündung im Bundesgesetzblatt stand am 22.11.2026 noch aus), gilt ab 01.01.2027. Steuertarif und Pauschbeträge wie 2026. Kinderlosenzuschlag Pflegeversicherung 0,6 % (0,9 % nur im Entwurf PNOG, noch nicht beschlossen).',
       /* --- Sozialversicherung (Sozialversicherungsrechengrößen-Verordnung 2027; Kranken-BBG einschließlich + 300 € aus dem GKV-Beitragssatzstabilisierungsgesetz) --- */
       bbgKV: 6375,
       bbgRV: 8850,
@@ -102,8 +102,8 @@ window.ABF_CONFIG = {
       mindestlohn: 14.60,
       zusatzDurchschnitt: 0.029,     /* Bekanntmachung des BMG vom 30.10.2026 */
       midiF: 0.6619,                 /* Bekanntmachung des BMAS für 2027 lag am 13.11.2026 noch nicht vor; bei unveränderten Beitragssätzen wie 2026 */
-      pvKinderlos: 0.009,            /* Zuschlag Kinderlose 0,9 % (bisher 0,6 %; Gesamtsatz 4,5 %) laut Regierungsentwurf Pflegeneuordnungsgesetz (PNOG, Kabinett 30.09.2026), ab 01.01.2027; am 22.11.2026 noch nicht beschlossen – auf Wunsch schon eingetragen */
-      /* Beitragssätze KV 14,6 %, PV 3,6 %, RV 18,6 %, ALV 2,6 %: für 2027 nach Stand 13.11.2026 unverändert (kein eigener Eintrag nötig); nur der Kinderlosenzuschlag steigt laut PNOG-Entwurf */
+      pvKinderlos: 0.006,            /* Zuschlag Kinderlose 0,6 % (geltendes Recht; Gesamtsatz 4,2 %). Der auf 0,9 % erhöhte Wert aus dem Regierungsentwurf PNOG steht im Entwurfsblock. */
+      /* Beitragssätze KV 14,6 %, PV 3,6 %, RV 18,6 %, ALV 2,6 %: für 2027 nach Stand 13.11.2026 unverändert (kein eigener Eintrag nötig) */
       /* --- abgeleitete Werte --- */
       avHoechst: 32308,              /* 24,7 % von 130.800 € (BBG knappschaftliche RV), aufgerundet */
       bavSteuerfrei: 8496,           /* 8 % von 106.200 € */
@@ -123,7 +123,7 @@ window.ABF_CONFIG = {
   /* Gesetzentwürfe: werden über die Jahreswerte gelegt, wenn aktiv und im Rechner eingeschaltet. */
   entwurf: {
     aktiv: true,
-    name: 'Einkommensteuerreformgesetz 2027 (Regierungsentwurf, Bundestags-Drucksache 21/8235; erste Lesung 08.10.2026, Anhörung 04.11.2026, am 22.11.2026 noch nicht beschlossen)',
+    name: 'Einkommensteuerreformgesetz 2027 (Regierungsentwurf, Bundestags-Drucksache 21/8235; erste Lesung 08.10.2026, Anhörung 04.11.2026) und Pflegeneuordnungsgesetz (PNOG; Kinderlosenzuschlag 0,9 %), beide am 22.11.2026 noch nicht beschlossen',
     jahre: {
       2027: {
         gfb: 12564, e1: 17799, e2: 70600, e3: 249999, e4: 279999,
@@ -134,7 +134,8 @@ window.ABF_CONFIG = {
         ts5: 0.47, tc5: 24341.68,
         wk: 1430,                    /* Arbeitnehmer-Pauschbetrag */
         kinderfreibetrag: 10056,     /* 2 x (3.564 + 1.464) */
-        kindergeld: 267
+        kindergeld: 267,
+        pvKinderlos: 0.009           /* PNOG-Entwurf: Zuschlag Kinderlose 0,9 % (Gesamtsatz 4,5 %); noch nicht beschlossen */
       },
       2028: {
         gfb: 12900,
@@ -144,7 +145,8 @@ window.ABF_CONFIG = {
         tc4: 18805.49,
         tc5: 24405.47,
         kinderfreibetrag: 10236,     /* 2 x (3.654 + 1.464) */
-        kindergeld: 272
+        kindergeld: 272,
+        pvKinderlos: 0.009           /* PNOG-Entwurf: 0,9 % auch 2028; noch nicht beschlossen */
       }
     }
   }
