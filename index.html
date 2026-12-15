@@ -731,7 +731,9 @@ details.exp .expbody{display:grid;gap:12px}
     const abf187a = clamp(+inp.abf187a || 0, 0, abf), abfNicht = clamp(+inp.abfNichtErhalten || 0, 0, Math.max(0, abf - abf187a));
     const abf158Basis = Math.max(0, abf - abf187a - abfNicht);
     // Familienversicherung: Nach Zahlung der Abfindung gilt sie für (Abfindung / letztes Monatsentgelt) Monate, höchstens famMax, als Einkommen; der letzte Monat wird nur anteilig berücksichtigt (§ 10 Abs. 1 Satz 1 Nr. 5 SGB V).
-    const gehaltFam = Math.max(1, letzterMonatsbetrag);
+    // Familienversicherung: Das zuletzt regelmäßig erzielte Monatsentgelt ohne Einmalzahlungen ist maßgeblich (GKV-Papier „Gesamteinkommen“; Der Privatier, Familienversicherung).
+    // Bei Freistellung aus dem Arbeitszeitkonto gilt der dort gezahlte Monatsbetrag, sonst das regelmäßige Bruttomonatsgehalt ohne Bonus/12.
+    const gehaltFam = Math.max(1, nW > 0 ? Pwg : (+inp.bruttoMonat || 0));
     const payT = (d.payT != null && Math.floor(d.payT + 1e-9) === payIdx) ? d.payT : payIdx;      // Zuflusszeitpunkt als Monatsbruchteil
     const famParts = sEff > 0 ? [[E, sEff * abf], [payT, (1 - sEff) * abf]] : [[payT, abf]];
     // KV-Beitrag auf die Abfindung bei freiwilliger Mitgliedschaft: erst ab Zufluss, längstens für die Ruhenszeit (Einheitliche Grundsätze Beitragsbemessung freiwillige Mitglieder, § 5 Abs. 5)
