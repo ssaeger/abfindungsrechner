@@ -315,7 +315,7 @@ details.exp .expbody{display:grid;gap:12px}
     'Freistellung aus Arbeitszeitkonto (beim bisherigen Arbeitgeber, nicht die „bezahlte Freistellung“ mit Abfindungsabzug): Das Arbeitsverhältnis läuft weiter, der Arbeitgeber zahlt die Monatsbeträge aus dem Arbeitszeitkonto und rechnet ab. Das Monatsentgelt ist Arbeitslohn (keine Fünftelregelung) und darf nach § 7 Abs. 1a SGB IV nicht unangemessen vom Entgelt der letzten zwölf Monate abweichen; die DRV Bund lässt höchstens 30 % Abweichung nach oben oder unten zu (70 bis 130 %). Das Entgelt in der Freistellung (bezahlt oder aus dem Arbeitszeitkonto) zählt für das ALG-Bemessungsentgelt (Durchschnitt der letzten zwölf Monate).',
     'Übertragung auf die DRV Bund (§ 7f SGB IV): nur wenn das Arbeitszeitkonto einschließlich Gesamtsozialversicherungsbeitrag das Sechsfache der Bezugsgröße übersteigt (2026: 23.730 €). Danach ist die DRV Bund Zahlstelle: Sie zahlt das Guthaben nur für Zwecke nach § 7f Abs. 2 SGB IV aus, nämlich für Freistellungen während eines Beschäftigungsverhältnisses und außerhalb eines Beschäftigungsverhältnisses nur unmittelbar vor einer gesetzlichen Altersrente (höchstens bis zur Regelaltersgrenze), sowie im Störfall (zum Beispiel bei Rentenbezug). Eine freiwillige Auszahlung nach dem Ende des ALG-Bezugs ohne Beschäftigung ist nicht vorgesehen (Merkblatt der DRV Bund „Wertguthaben übertragen“). Liegt der Rentenbeginn im Planungszeitraum, rechnet der Rechner die Entnahme monatlich unmittelbar vor der Rente (70 bis 130 % des bisherigen Entgelts, ermäßigter KV-Satz 14,0 % zuzüglich hälftigem Zusatzbeitrag, Wertzuwachs mit Zins abzüglich 0,2 % Kosten im Jahr). Sonst wird ein einstellbarer pauschaler Netto-Anteil angesetzt (Standard 60 %).',
     'Überstunden: Auszahlung als laufendes Arbeitsentgelt des letzten Abrechnungsmonats (monatliche Beitragsbemessungsgrenze), normal besteuert. Urlaubsabgeltung: einmalig gezahltes Arbeitsentgelt (§ 23a SGB IV), nur beitragspflichtig, soweit die anteilige Jahres-Beitragsbemessungsgrenze nicht erreicht ist; nach Beendigung gezahlt wird sie dem letzten Abrechnungszeitraum des Zahljahres zugeordnet, Januar bis März dem Vorjahr (Märzklausel). Das ALG ruht für die Zeit des abgegoltenen Urlaubs (§ 157 Abs. 2 SGB III), Urlaubstage werden als Kalendertage (7 ÷ Arbeitstage je Woche) umgerechnet und tageweise für das Ruhen berücksichtigt (die Monatsanzeige wird gerundet). Beträge = Stunden × Stundensatz; ohne Eingabe ist der Stundensatz Bruttomonatsgehalt ÷ (Wochenstunden × 52 ÷ 12). Nicht an der Primärquelle geprüft: die Einordnung der Urlaubsabgeltung als einmalig gezahltes und der Überstunden als laufendes Arbeitsentgelt (übliche Praxis, Gemeinsames Rundschreiben der Spitzenorganisationen), die Umrechnung der Urlaubstage in Kalendertage für das Ruhen und die Annahme, dass die Sozialversicherungspflicht während einer bezahlten Freistellung bis zum Ende des Arbeitsverhältnisses bestehen bleibt.',
-    'Kinder und Kirchensteuer: Kindergeld oder Kinderfreibetrag je Kind nach Günstigerprüfung (Freibetrag der Konfiguration; bei Zusammenveranlagung der volle, sonst der halbe Betrag, Übertragung des anderen Elternteils nicht abgebildet). Soli und Kirchensteuer werden von der Einkommensteuer nach Abzug der Kinderfreibeträge berechnet; die Kirchensteuer ist Sonderausgabe (iteriert). Der 50-%-Teilerlass wird auf den Abfindungsanteil angesetzt. Abgeltungsteuer mit Kirchensteuer: 25 % ÷ (1 + 0,25 × Kirchensteuersatz). Beides ist standardmäßig aus.',
+    'Kinder und Kirchensteuer: Kindergeld oder Kinderfreibetrag je Kind nach Günstigerprüfung (Freibetrag der Konfiguration; bei Zusammenveranlagung der volle, sonst der halbe Betrag, Übertragung des anderen Elternteils nicht abgebildet). Soli und Kirchensteuer werden von der Einkommensteuer nach Abzug der Kinderfreibeträge berechnet; die Kirchensteuer ist Sonderausgabe (iteriert). Der 50-%-Teilerlass wird auf den Abfindungsanteil angesetzt. Abgeltungsteuer mit Kirchensteuer: 25 % ÷ (1 + 0,25 × Kirchensteuersatz). Beides ist standardmäßig aus. Pflegeversicherung: Der Kinderlosenzuschlag entfällt bei Eltern; bei kinderlosen Mitgliedern wird er erst nach Ablauf des Monats fällig, in dem das 23. Lebensjahr vollendet wurde. Für das 2. bis 5. Kind unter 25 Jahren sinkt der Beitrag um je 0,25 Beitragssatzpunkte (Eingabe kinderAb2Unter25).',
     'Taggenaue Fristen: Alle Termine sind Kalendertage; Monatsangaben ohne Tag gelten als Monatserster, beim Ende des Arbeitsverhältnisses als Monatsende. Wenn der Optimierer das Ende verschiebt, bleibt der Tag im Monat gleich. Das Dispositionsjahr beginnt am Tag nach dem Jahrestag des letzten Arbeitstags (ein Jahr + 1 Tag). Die Kündigungsfrist endet bei „Monate zum Monatsende“ am Monatsende, sonst nach den eingegebenen Tagen oder zum eingegebenen Datum. Die Kandidaten des Optimierers für Auszahlung und Meldung sind Monatserste, ergänzt um den Tag nach dem Jahrestag und die Geburtstage 50, 55 und 58.',
     'Rente: Pflichtbeiträge aus Arbeit, bezahlter Freistellung, Freistellung aus Arbeitszeitkonto, Entnahme bei der DRV Bund und ALG-Bezug (Agentur zahlt auf 80 % des Bemessungsentgelts) werden mit Entgeltpunkten bewertet (Preis je Entgeltpunkt = Durchschnittsentgelt × Beitragssatz des Jahres; nach dem letzten Konfigurationsjahr mit dem eingestellten Anstieg, mit Antrag im Vorjahr zum Preis des Vorjahres). Die Wartezeit-Prüfung (420 und 540 Monate) nimmt ab dem Ende des Planungszeitraums durchgehend Pflichtbeiträge an und zählt ALG-Monate mit; ihr Wegfall in den letzten zwei Jahren vor der Rente ist nur als Hinweis berücksichtigt.',
     'Arbeitszeitkonto im Detail: Die beitragspflichtige SV-Luft kann aus Monaten seit der ersten Gutschrift und dem damals abgerechneten Entgelt geschätzt werden. Ein auf die DRV Bund oder zum neuen Arbeitgeber übertragenes Guthaben wird mit dem eingestellten Netto-Anteil, aufgezinst mit dem Zins (bei der DRV abzüglich 0,2 % Kosten im Jahr) bis zur Nutzung und abgezinst auf heute bewertet. Auf Wunsch fällig werden die Beiträge im Störfall erst sieben Monate später (§ 23b Abs. 3 SGB IV).',
@@ -451,6 +451,19 @@ details.exp .expbody{display:grid;gap:12px}
   function abfindungsAnteil(alter, betriebsJahre) {
     return Math.max(0.25, 0.60 - 0.05 * fl(betriebsJahre / 5) - 0.05 * fl(Math.max(0, alter - 35) / 5));
   }
+  // Pflegeversicherung: Kinderlosenzuschlag erst nach Ablauf des Monats, in dem das Mitglied das 23. Lebensjahr vollendet;
+  // Abschlag von 0,25 Beitragssatzpunkten je Kind ab dem 2. bis zum 5. Kind, solange das Kind unter 25 Jahre alt ist (§ 55 Abs. 3 SGB XI).
+  const PV_KIND_ABSCHLAG = 0.0025;
+  function pvAb2Unter25(inp) {
+    return PV_KIND_ABSCHLAG * Math.max(0, Math.min(4, Math.round(+inp.kinderAb2Unter25 || 0)));
+  }
+  function pvZuschlagAt(inp, t) {
+    const tt = (t == null || !isFinite(t)) ? ((+inp.startYear || 2027) * 12 + 6) : t;
+    if ((+inp.kinder || 0) > 0) return -pvAb2Unter25(inp);
+    const b = ym(inp.geburt || '1900-01');
+    if (!(tt >= b + 277)) return 0;      // Monat, der auf den Monat des 23. Geburtstags folgt
+    return (rYear(yearOf(tt)).pvKinderlos) || 0;
+  }
 
   // ---------- Rentenmodell (gesetzliche Rente) ----------
   // Ertrag und Wert eines Euros, der zum Zeitpunkt payIdx in die gesetzliche Rente eingezahlt wird.
@@ -473,7 +486,7 @@ details.exp .expbody{display:grid;gap:12px}
     const rwStart = inp.rentenwert * Math.pow(1 + g, yearsFromJul26);
     const b0 = ep * rwStart * zf;                                              // Bruttorente je Euro und Monat bei Rentenbeginn
     const ba = Math.min(1, 0.84 + 0.005 * Math.max(0, yearOf(beginIdx) - 2026)); // Besteuerungsanteil im Rentenbeginnjahr
-    const kvAbz = inp.kvArt === 'gkv' ? ((R.kv / 2) + inp.zusatz / 2 + R.pv + (inp.kinder > 0 ? 0 : R.pvKinderlos)) : 0;
+    const kvAbz = inp.kvArt === 'gkv' ? ((R.kv / 2) + inp.zusatz / 2 + R.pv + pvZuschlagAt(inp, beginIdx)) : 0;
     const N = Math.max(1, Math.round(inp.lebenserwartung - inp.renteBeginnAlter));
     const yearsToStart = Math.max(0, (beginIdx - payIdx) / 12);
     const netYear = k => { const f = Math.pow(1 + g, k), brutto = b0 * f, steuer = inp.renteSteuersatz * b0 * (ba + f - 1); return 12 * (brutto - steuer - kvAbz * brutto); };
@@ -619,9 +632,9 @@ details.exp .expbody{display:grid;gap:12px}
   // ---------- Midijob (Übergangsbereich, § 20 Abs. 2a SGB IV) ----------
   // Beitragspflichtige Einnahme insgesamt: F × G + ((O ÷ (O − G)) − (G ÷ (O − G)) × F) × (AE − G); für den Arbeitnehmeranteil: (O ÷ (O − G)) × (AE − G).
   // G = Geringfügigkeitsgrenze, O = obere Grenze (2.000 €), F = Faktor, AE = Arbeitsentgelt. Rentenansprüche entstehen aus dem tatsächlichen Arbeitsentgelt.
-  function midiWerte(inp, AE, kvSatzZusatz) {
+  function midiWerte(inp, AE, kvSatzZusatz, t) {
     const G = R.minijobGrenze, O = R.midiOben || 2000, F = R.midiF || 0.6619;
-    const kl = inp.kinder > 0 ? 0 : R.pvKinderlos, z = kvSatzZusatz == null ? inp.zusatz : kvSatzZusatz;
+    const kl = pvZuschlagAt(inp, t), z = kvSatzZusatz == null ? inp.zusatz : kvSatzZusatz;
     if (!(AE > G) || AE > O) return { ok: false, G, O, F, AE };
     const beG = F * G + ((O / (O - G)) - (G / (O - G)) * F) * (AE - G), beAN = (O / (O - G)) * (AE - G);
     const pkv = inp.kvArt === 'pkv';
@@ -892,7 +905,7 @@ details.exp .expbody{display:grid;gap:12px}
         const pct = clamp((inp.wgdMidiPct == null || inp.wgdMidiPct === '' ? 100 : +inp.wgdMidiPct) / 100, KORRIDOR[0], KORRIDOR[1]);
         const gr = rYear(inp.startYear + H - 1).minijobGrenze;
         Pdrv = Math.min(R.midiOben || 2000, Math.max(pct * midiAE, gr + 1));
-        const mwD = midiWerte(inp, Pdrv, inp.zusatz), zinsD = inp.wgDrvZins == null || inp.wgDrvZins === '' ? 0.01 : +inp.wgDrvZins;
+        const mwD = midiWerte(inp, Pdrv, inp.zusatz, midiT0 + vor), zinsD = inp.wgDrvZins == null || inp.wgDrvZins === '' ? 0.01 : +inp.wgDrvZins;
         wgdT0 = midiT0 + vor;
         const pot = drvChk.mitAG * Math.pow(1 + zinsD - R.wgDrvKosten, Math.max(0, wgdT0 - e) / 12);
         nWd = pot / (Pdrv + (mwD.ok ? mwD.ag : 0.2 * Pdrv)); wgdT1 = wgdT0 + nWd; wgdVor = false; wgdMidiOn = true;
@@ -970,6 +983,7 @@ details.exp .expbody{display:grid;gap:12px}
     const kvKapAt = t => { const src = kapJahrAt(t), v = Khist[src] != null ? Khist[src] : Kinit; return Math.max(0, v - R.famWK) / 12; };
     const selfOwedAt = (t, Kyear, parts) => {
       if (pkv) return inp.pkvBeitrag;
+      const klT = pvZuschlagAt(inp, t);
       const minij = (inp.minijobMonat > 0 ? Math.min(inp.minijobMonat, R.minijobGrenze) : 0) + (avdJobAt[t] || 0);
       let sum = 0;
       for (const p of parts) {
@@ -977,16 +991,16 @@ details.exp .expbody{display:grid;gap:12px}
         if (s_ === 'job1' || s_ === 'job2') {
           if (!selbstZ(s_)) continue;
           const w = s_ === 'job1' ? wOf(t) : inp.neuerJobBrutto, bK = Math.min(w, R.bbgKV);
-          sum += kvW(p) * (bK * (R.kv + inp.zusatz) + bK * (R.pv + kl)); continue;
+          sum += kvW(p) * (bK * (R.kv + inp.zusatz) + bK * (R.pv + klT)); continue;
         }
-        if (s_ === 'stud' && studKvAt(t)) { sum += kvW(p) * (studBed * (0.7 * R.kv + inp.zusatz) + studBed * (R.pv + kl)); continue; }
+        if (s_ === 'stud' && studKvAt(t)) { sum += kvW(p) * (studBed * (0.7 * R.kv + inp.zusatz) + studBed * (R.pv + klT)); continue; }
         if (agentur(s_) || s_ === 'wgd' || s_ === 'midi') continue;
         // Manuelle Ruhenszeitbeiträge auch in der Beitragsgrundlage der KV-Vorauszahlung (Dreifachgrenze) ansetzen.
         if (kvRuhenManuell && s_ === 'ruhens' && ruhenKvMonate > 0) { sum += kvManGesamt * kvW(p) / ruhenKvMonate; continue; }
         const gzS = s_ === 'gz' || s_ === 'gz2', sb = selbstAt(p.mid) + (gzS ? gzGew + (s_ === 'gz' ? algAmt : 0) : 0), inc = kvKapAt(t) + (gzS ? 0 : minij) + sb, incFam = Math.max(0, Kyear / 12 - R.famWK / 12) + minij + sb;
         if (!gzS && married && inp.spouseGkv && !selbstHauptAt(p.mid) && !famBlockedAt(p.mid) && incFam <= (minij > 0 ? R.minijobGrenze : R.familienGrenze)) continue;
         const base = Math.min(R.bbgKV, Math.max(R.bezug / 3, inc + (abfKvAt(s_, p.mid) ? Math.min(letzterMonatsbetrag, R.bbgKV) : 0)));
-        sum += kvW(p) * (base * (R.kvErm + inp.zusatz) + base * (R.pv + kl));      // ohne Beschäftigung: ermäßigter Beitragssatz (§ 243 SGB V)
+        sum += kvW(p) * (base * (R.kvErm + inp.zusatz) + base * (R.pv + klT));      // ohne Beschäftigung: ermäßigter Beitragssatz (§ 243 SGB V)
       }
       return sum;
     };
@@ -1027,7 +1041,7 @@ details.exp .expbody{display:grid;gap:12px}
     for (let yi = 0; yi < H; yi++) {
       const Y = inp.startYear + yi;
       useYear(Y);
-      kl = inp.kinder > 0 ? 0 : R.pvKinderlos;
+      kl = pvZuschlagAt(inp, Y * 12 + 6);
       const wStart = bal.thes + bal.aus + bal.fg;
       const bt = Math.max(0, bal.thes), baa = Math.max(0, bal.aus), bf = Math.max(0, bal.fg);
       const zinsFg = bf * A.fg.zins, distA = baa * A.aus.aussch, distT = bt * A.thes.aussch, vorabNew = vorabOf(bt);
@@ -1047,6 +1061,7 @@ details.exp .expbody{display:grid;gap:12px}
       let avdJobY = false;
       for (let t = Y * 12; t < Y * 12 + 12; t++) {
         const parts = partsOf(t), dom = parts.reduce((bb, p) => (p.w > bb.w ? p : bb), parts[0]);
+        const klM = pvZuschlagAt(inp, t);
         let jobT = 0, jobRV = 0;
         if (avdJobSet.has(t) && parts.every(p => avdJobSt.includes(p.st))) {
           const mj0 = inp.minijobMonat > 0 ? Math.min(inp.minijobMonat, R.minijobGrenze) : 0;
@@ -1077,7 +1092,7 @@ details.exp .expbody{display:grid;gap:12px}
           const s_ = p.st, w = p.w, kw = kvW(p), po0 = owed, pk0 = cashKV + anKVgkv;
           let mode = 'freiwillig';
           if (s_ === 'wgd' && wgdMidiOn) {      // Entnahme bei der DRV Bund auf Midijob-Niveau: Beiträge nach dem Übergangsbereich, Rentenansprüche aus dem vollen Entgelt
-            const mw = midiWerte(inp, Math.min(Pdrv, R.midiOben || 2000), zVertrag);
+            const mw = midiWerte(inp, Math.min(Pdrv, R.midiOben || 2000), zVertrag, t);
             wages += Pdrv * w; drvE += Pdrv * w; rvM.job += w;
             if (rvMode === 'alle' || rvMode === 'freistellung') rvFreiVal += ppeAt(t) * R.rvRate * Pdrv * w;
             if (mw.ok) { anRV += mw.anRV * w; agRV += mw.agRV * w; anALV += mw.anALV * w; anKVgkv += (mw.anKV + mw.anPV) * w; kvBasis += (mw.anKV * 0.96 + mw.anPV) * w; owed += (mw.anKV + mw.anPV) * w; }
@@ -1090,7 +1105,7 @@ details.exp .expbody{display:grid;gap:12px}
             if (pkv) mode = 'PKV';      // kein Beitragszuschuss der DRV Bund zur privaten Versicherung
             else {
               const bK = Math.min(wm, R.bbgKV) * w, satz = wgdVor ? R.kvErm : R.kv;
-              const kvAN = bK * ((satz / 2) + zVertrag / 2), pvAN = bK * ((R.pv / 2) + kl);
+              const kvAN = bK * ((satz / 2) + zVertrag / 2), pvAN = bK * ((R.pv / 2) + klM);
               anKVgkv += kvAN + pvAN; kvBasis += kvAN * 0.96 + pvAN; owed += kvAN + pvAN;
               tryRefund(); mode = 'DRV Bund';
             }
@@ -1108,12 +1123,12 @@ details.exp .expbody{display:grid;gap:12px}
             if (pkv) { zuschuss += inp.pkvZuschuss * w; mode = 'PKV'; }
             else {
               const bK = Math.min(wm, R.bbgKV) * w;
-              const kvAN = bK * ((R.kv / 2) + zVertrag / 2), pvAN = bK * ((R.pv / 2) + kl);
+              const kvAN = bK * ((R.kv / 2) + zVertrag / 2), pvAN = bK * ((R.pv / 2) + klM);
               anKVgkv += kvAN + pvAN; kvBasis += kvAN * 0.96 + pvAN; owed += kvAN + pvAN;
               // Freiwillig versicherte Arbeitnehmer als Selbstzahler: Ein KV-Guthaben wird mit dem vollen Beitrag (Arbeitnehmer- und Arbeitgeberanteil) verrechnet, der Arbeitgeberzuschuss fließt weiter.
               // Steuerlich mindert der verrechnete Teil die in diesem Jahr gezahlten Beiträge; der steuerfreie Zuschuss wirkt dann wie eine Erstattung (§ 10 Abs. 4b EStG).
               if (selbstZ(s_) && G > 0 && t >= guthabenFrom) {
-                const kvT = bK * (R.kv + zVertrag), pvT = bK * (R.pv + kl), cov = Math.min(G, kvT + pvT);
+                const kvT = bK * (R.kv + zVertrag), pvT = bK * (R.pv + klM), cov = Math.min(G, kvT + pvT);
                 G -= cov; if (gFirst == null) gFirst = t; gLast = t; covYear += cov; covM += cov;
                 guthJob += cov; kvBasis -= cov * (kvT * 0.96 + pvT) / (kvT + pvT);
               }
@@ -1122,7 +1137,7 @@ details.exp .expbody{display:grid;gap:12px}
               mode = 'Arbeitnehmeranteil';
             }
           } else if (s_ === 'midi') {      // Midijob im Übergangsbereich: pflichtversichert, ermäßigter Arbeitnehmeranteil, Rentenansprüche aus dem vollen Entgelt (§ 20 Abs. 2a SGB IV, § 70 Abs. 1a SGB VI)
-            const mw = midiWerte(inp, midiAE, zVertrag);
+            const mw = midiWerte(inp, midiAE, zVertrag, t);
             wages += mw.AE * w; employedMonths += w; rvM.job += w; midiMon += w;
             if (rvMode === 'alle') rvFreiVal += ppeAt(t) * R.rvRate * mw.AE * w;
             anRV += mw.anRV * w; agRV += mw.agRV * w; anALV += mw.anALV * w;
@@ -1135,9 +1150,9 @@ details.exp .expbody{display:grid;gap:12px}
             else {
               const kapM = kvKapAt(t), inc = kapM + gzGew + (s_ === 'gz' ? algAmt : 0);
               const base = Math.min(R.bbgKV, Math.max(R.bezug / 3, inc)), baseOhneKap = Math.min(R.bbgKV, Math.max(R.bezug / 3, inc - kapM));
-              payOwed(base * (R.kvErm + zVertrag) * kw + base * (R.pv + kl) * kw, 1);
-              kapMehr += (base - baseOhneKap) * (R.kvErm + zVertrag + R.pv + kl) * kw; freiwMon += w;
-              if (base > R.bezug / 3 + 0.005 && base < R.bbgKV - 0.005 && kapM > 0) kapMargM += (R.kvErm + zVertrag + R.pv + kl) * kw;
+              payOwed(base * (R.kvErm + zVertrag) * kw + base * (R.pv + klM) * kw, 1);
+              kapMehr += (base - baseOhneKap) * (R.kvErm + zVertrag + R.pv + klM) * kw; freiwMon += w;
+              if (base > R.bezug / 3 + 0.005 && base < R.bbgKV - 0.005 && kapM > 0) kapMargM += (R.kvErm + zVertrag + R.pv + klM) * kw;
             }
           } else {
             const sx = (s_ === 'stud' && !studKvAt(t)) ? 'free' : s_;      // Studium ohne Studentenversicherung: Krankenversicherung wie in einer Lücke
@@ -1145,7 +1160,7 @@ details.exp .expbody{display:grid;gap:12px}
             if (s_ === 'sperre') rvM.sperre += w; else if (sx === 'free' || sx === 'stud') rvM.gap += w; else if (s_ === 'ruhens') rvM.ruhens += w; else if (s_ === 'urlruhen') rvM.urlruhen += w;
             const minij = minijAmt + jobT;
             minijobNet += minij * w;
-            if (pkv) { mode = 'PKV'; if (s_ === 'alg') zuschuss += Math.min(inp.pkvBeitrag, 0.8 * Math.min(bruttoM, R.bbgKV) * (R.kv + zVertrag + R.pv + kl)) * w; }
+            if (pkv) { mode = 'PKV'; if (s_ === 'alg') zuschuss += Math.min(inp.pkvBeitrag, 0.8 * Math.min(bruttoM, R.bbgKV) * (R.kv + zVertrag + R.pv + klM)) * w; }
             else if (sx === 'free' || sx === 'ruhens') {
               const sb = selbstAt(p.mid), kapM = kvKapAt(t), inc = kapM + minij + sb;
               const incFam = Math.max(0, K / 12 - R.famWK / 12) + minij + sb;
@@ -1163,14 +1178,14 @@ details.exp .expbody{display:grid;gap:12px}
                 const abfInc = abfKvAt(s_, p.mid) ? Math.min(letzterMonatsbetrag, R.bbgKV) : 0;
                 const base = Math.min(R.bbgKV, Math.max(R.bezug / 3, inc + abfInc)), baseOhneKap = Math.min(R.bbgKV, Math.max(R.bezug / 3, inc - kapM + abfInc));
                 // Freiwillige Mitglieder ohne Beschäftigung haben keinen Anspruch auf Krankengeld: ermäßigter Beitragssatz (§ 243 SGB V), Beiträge voll als Sonderausgaben abziehbar (keine Kürzung um 4 %). Teilmonate: Tage/30 statt Kalendermonatsanteil.
-                const kvx = base * (R.kvErm + zVertrag) * kw, pvx = base * (R.pv + kl) * kw;
+                const kvx = base * (R.kvErm + zVertrag) * kw, pvx = base * (R.pv + klM) * kw;
                 payOwed(kvx + pvx, 1);
-                kapMehr += (base - baseOhneKap) * (R.kvErm + zVertrag + R.pv + kl) * kw; freiwMon += w;
-                if (base > R.bezug / 3 + 0.005 && base < R.bbgKV - 0.005 && kapM > 0) kapMargM += (R.kvErm + zVertrag + R.pv + kl) * kw;
+                kapMehr += (base - baseOhneKap) * (R.kvErm + zVertrag + R.pv + klM) * kw; freiwMon += w;
+                if (base > R.bezug / 3 + 0.005 && base < R.bbgKV - 0.005 && kapM > 0) kapMargM += (R.kvErm + zVertrag + R.pv + klM) * kw;
                 if (fzS > 0 && inp.spouseFamVers) { const fz = fzS * base * kw; famZ += fz; kvBasis += fz; }
               }
             } else if (sx === 'stud') {      // Student: Pflichtbeitrag aus dem BAföG-Bedarf, der Student trägt Kranken- und Pflegeversicherung allein
-              const kvx = studBed * (0.7 * R.kv + zVertrag) * kw, pvx = studBed * (R.pv + kl) * kw;
+              const kvx = studBed * (0.7 * R.kv + zVertrag) * kw, pvx = studBed * (R.pv + klM) * kw;
               cashKV += kvx + pvx; kvBasis += kvx * 0.96 + pvx; owed += kvx + pvx; mode = 'Student'; tryRefund();
             } else { mode = 'Agentur'; tryRefund(); }
             if (s_ === 'alg' && !pkv && fzS > 0 && inp.spouseFamVers) { const fz = fzS * Math.min(0.8 * bemB, R.bbgKV) * w; famZ += fz; kvBasis += fz; }      // § 242b Abs. 2 SGB V: Das Mitglied trägt den Zuschlag allein, die Agentur zieht ihn vom ALG ab; Grundlage 80 % des Bemessungsentgelts (§ 232a SGB V)
@@ -1514,7 +1529,7 @@ details.exp .expbody{display:grid;gap:12px}
     // ersparter freiwilliger Mindestbeitrag zur Kranken- und Pflegeversicherung und Rentenanwartschaft aus dem Entgelt; abgezinst ab dem Ende des Planungszeitraums.
     const sparWert = T0 => {
       const hEnd = (inp.startYear + H) * 12, pct = clamp((inp.wgdMidiPct == null || inp.wgdMidiPct === '' ? 100 : +inp.wgdMidiPct) / 100, KORRIDOR[0], KORRIDOR[1]);
-      const P = Math.min(R.midiOben || 2000, Math.max(pct * midiAE, R.minijobGrenze + 1)), mw = midiWerte(inp, P, zVertrag), zinsD = inp.wgDrvZins == null || inp.wgDrvZins === '' ? 0.01 : +inp.wgDrvZins;
+      const P = Math.min(R.midiOben || 2000, Math.max(pct * midiAE, R.minijobGrenze + 1)), mw = midiWerte(inp, P, zVertrag, hEnd - 1), zinsD = inp.wgDrvZins == null || inp.wgDrvZins === '' ? 0.01 : +inp.wgDrvZins;
       const pot = drvChk.mitAG * Math.pow(1 + zinsD - R.wgDrvKosten, Math.max(0, T0 - e) / 12), n = pot / (P + (mw.ok ? mw.ag : 0.2 * P));
       const dis = inp.bewertung === 'nominal' ? 0 : Math.max(0, +inp.diskont || 0), f = Math.pow(1 + dis, -Math.max(0, T0 + n / 2 - hEnd) / 12);
       const netto = P - (mw.ok ? mw.an : 0.2 * P), kv = pkv ? 0 : (R.bezug / 3) * (R.kvErm + zVertrag + R.pv + kl), rv = rvMode === 'aus' ? 0 : ppeAt(hEnd - 1) * R.rvRate * P;
@@ -1985,7 +2000,7 @@ details.exp .expbody{display:grid;gap:12px}
   // ---------- KV-Vorauszahlung: Spielraum je Lebenssituation ----------
   function kvScenarioTable(inp) {
     setEntwurf(inp.steuerEntwurf); useYear(Math.max(inp.startYear, yearOf(ym(inp.endeAV))));
-    const z = inp.zusatz, kl = inp.kinder > 0 ? 0 : R.pvKinderlos, f = Math.min(3, inp.kvMaxFaktor == null ? 3 : +inp.kvMaxFaktor);
+    const z = inp.zusatz, kl = pvZuschlagAt(inp, Math.max(inp.startYear, yearOf(ym(inp.endeAV))) * 12 + 6), f = Math.min(3, inp.kvMaxFaktor == null ? 3 : +inp.kvMaxFaktor);
     const satz = R.kv + z + R.pv + kl, satzErm = R.kvErm + z + R.pv + kl, gehalt = inp.bruttoMonat + inp.bonusJahr / 12;
     const dedAN = ((R.kv + z) * 0.96 + R.pv + kl) / satz, eu = x => x.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const A = assetsOf(inp), bz = inp.basiszins == null ? 0.032 : +inp.basiszins;
@@ -2341,7 +2356,7 @@ details.exp .expbody{display:grid;gap:12px}
     const mi = r.monthInfo, wsum = st => mi.reduce((t, m) => t + m.parts.filter(q => q.st === st).reduce((x, q) => x + q.w, 0), 0);
     const owedOf = st => mi.reduce((t, m) => t + m.parts.filter(q => q.st === st).reduce((x, q) => x + q.owed, 0), 0);
     const nR = wsum('ruhens'), nS = wsum('sperre'), nU = wsum('urlruhen');
-    const Rz = rYear(ymdOfDn(z.E_dn).y), klz = inp.kinder > 0 ? 0 : Rz.pvKinderlos, satzZ = Rz.kvErm + inp.zusatz + Rz.pv + klz, letzterM = out.ruhens ? out.ruhens.letzterMonatsbetrag : bruttoM;
+    const qE = ymdOfDn(z.E_dn), Rz = rYear(qE.y), klz = pvZuschlagAt(inp, qE.y * 12 + qE.m - 1), satzZ = Rz.kvErm + inp.zusatz + Rz.pv + klz, letzterM = out.ruhens ? out.ruhens.letzterMonatsbetrag : bruttoM;
     const man = inp.kvArt === 'gkv' && inp.kvRuhenModus === 'manuell';
     const manKV = Math.max(0, +inp.kvRuhenManuellKV || 0), manPV = Math.max(0, +inp.kvRuhenManuellPV || 0), manMonat = manKV + manPV;
     const manGesIn = (inp.kvRuhenManuellGesamt != null && inp.kvRuhenManuellGesamt !== '') ? Math.max(0, +inp.kvRuhenManuellGesamt || 0) : null;
@@ -2726,7 +2741,7 @@ details.exp .expbody{display:grid;gap:12px}
     out.push({ title: 'Arbeitslosengeld', rows: rowsA });
     // KV
     useYear(r.years[r.years.length - 1].year);
-    const kl = inp.kinder > 0 ? 0 : R.pvKinderlos, satz = R.kvErm + inp.zusatz + R.pv + kl, minBase = R.bezug / 3;
+    const kl = pvZuschlagAt(inp, R._jahr * 12 + 6), satz = R.kvErm + inp.zusatz + R.pv + kl, minBase = R.bezug / 3;
     const rowsK = [T_('Beitragssatz freiwillig Versicherte ohne Beschäftigung (Werte ' + R._jahr + '): Krankenversicherung ermäßigt ' + pcD(R.kvErm) + ' (kein Krankengeldanspruch, § 243 SGB V) + Zusatzbeitrag ' + pcD(inp.zusatz) + ' + Pflegeversicherung ' + pcD(R.pv + kl) + ' = ' + pcD(satz) + '. Als freiwillig versicherter Arbeitnehmer gilt der allgemeine Satz ' + pcD(R.kv) + '.'),
       R_('Mindestbeitrag: Mindestbemessung ' + nfD(minBase, 2) + ' € × ' + pcD(satz) + ' pro Monat', minBase * satz, { b: true }), R_('Höchstbeitrag: Beitragsbemessungsgrenze ' + nfD(R.bbgKV, 2) + ' € × ' + pcD(satz) + ' pro Monat', R.bbgKV * satz),
       T_('Beitragspflichtig sind bei Selbstzahlern alle Einnahmen (Zinsen, Ausschüttungen, Vorabpauschale nach Teilfreistellung, Mieten, Renten) bis zur Beitragsbemessungsgrenze, mindestens die Mindestbemessung. Kapitalerträge zählen mit dem Betrag des zuletzt nachgewiesenen Kalenderjahres (siehe Panel „Kapitalerträge und Krankenkasse“). Als Angestellter zahlst du den halben Beitrag, der Arbeitgeber die andere Hälfte.')];
@@ -2812,13 +2827,13 @@ details.exp .expbody{display:grid;gap:12px}
     const sum = (x, k) => x.years.reduce((t, y) => t + (y[k] || 0), 0);
     const jahr = z.midiT0 != null ? yearOf(z.midiT0) : inp.startYear + inp.horizonYears - 1;
     setEntwurf(inp.steuerEntwurf); useYear(Math.min(jahr, inp.startYear + inp.horizonYears - 1));
-    const kl = inp.kinder > 0 ? 0 : R.pvKinderlos, freiwMin = (R.bezug / 3) * (R.kvErm + inp.zusatz + R.pv + kl);
+    const kl = pvZuschlagAt(inp, R._jahr * 12 + 6), freiwMin = (R.bezug / 3) * (R.kvErm + inp.zusatz + R.pv + kl);
     const stufen = [...new Set([Math.ceil((R.minijobGrenze + 1) / 10) * 10, 700, 800, 1000, 1200, 1500, R.midiOben || 2000, Math.round(AE)])].filter(x => x > R.minijobGrenze && x <= (R.midiOben || 2000)).sort((a, b) => a - b);
-    const tabelle = stufen.map(x => { const m = midiWerte(inp, x, inp.zusatz); return { AE: x, an: m.an, anKV: m.anKV + m.anPV, anRV: m.anRV, anALV: m.anALV, netVorSteuer: m.netVorSteuer, ep: x * 12 / R.durchschnittsentgelt, stunden: m.stundenWoche, gewaehlt: Math.round(AE) === x }; });
+    const tabelle = stufen.map(x => { const m = midiWerte(inp, x, inp.zusatz, inp.startYear * 12 + 6); return { AE: x, an: m.an, anKV: m.anKV + m.anPV, anRV: m.anRV, anALV: m.anALV, netVorSteuer: m.netVorSteuer, ep: x * 12 / R.durchschnittsentgelt, stunden: m.stundenWoche, gewaehlt: Math.round(AE) === x }; });
     const out = { moeglich: z.midiT0 != null && z.midiMon > 0, aktiv: !!inp.midiAn, AE, jahr: R._jahr, freiwMin, tabelle, hinweise, grenze: R.minijobGrenze, oben: R.midiOben || 2000, faktor: R.midiF, mindestlohn: R.mindestlohn };
     if (!out.moeglich) return out;
     return Object.assign(out, { monate: z.midiMon, abDn: dnOfT(z.midiT0), delta: rMit.objective - rOhne.objective, dLohn: sum(rMit, 'wages') - sum(rOhne, 'wages'), dSteuer: sum(rMit, 'tax') - sum(rOhne, 'tax'),
-      dKvSelbst: sum(rOhne, 'kvLaufend') - sum(rMit, 'kvLaufend'), dSvAN: sum(rMit, 'svAN') - sum(rOhne, 'svAN'), dRente: rMit.komp.rvFrei - rOhne.komp.rvFrei, dVermoegen: rMit.W - rOhne.W, dKvRest: rMit.komp.kv - rOhne.komp.kv, werte: midiWerte(inp, AE, inp.zusatz) });
+      dKvSelbst: sum(rOhne, 'kvLaufend') - sum(rMit, 'kvLaufend'), dSvAN: sum(rMit, 'svAN') - sum(rOhne, 'svAN'), dRente: rMit.komp.rvFrei - rOhne.komp.rvFrei, dVermoegen: rMit.W - rOhne.W, dKvRest: rMit.komp.kv - rOhne.komp.kv, werte: midiWerte(inp, AE, inp.zusatz, inp.startYear * 12 + 6) });
   }
 
   // ---------- Sperrzeit: Prüfung des wichtigen Grundes, Kosten der Sperrzeit und Wege, sie zu vermeiden ----------
@@ -2850,7 +2865,7 @@ details.exp .expbody{display:grid;gap:12px}
       jahre.push({ year: Y, K: yr ? yr.kvKap.K : (r.years.length ? r.years[0].kvKap.kapH1 : 0), geschaetzt: !yr, von, bis, monateImPlan: ms.length, monateFreiw: freiw, jeTausend: marg, nachHorizont: bis > lastT, vorHorizont: von < Y0 * 12, mehr: null });
     }
     setEntwurf(inp.steuerEntwurf); useYear(Y1);
-    const kl = inp.kinder > 0 ? 0 : R.pvKinderlos, satz = R.kvErm + inp.zusatz + R.pv + kl;
+    const kl = pvZuschlagAt(inp, R._jahr * 12 + 6), satz = R.kvErm + inp.zusatz + R.pv + kl;
     return { laufend, nachweisMonat: nm, jahre, mehrJeJahr: r.years.map(y => ({ year: y.year, mehr: y.kvKap.mehr, freiwMon: y.kvKap.freiwMon, h1: y.kvKap.jahrH1, h2: y.kvKap.jahrH2, kapH1: y.kvKap.kapH1, kapH2: y.kvKap.kapH2 })), freiGrenzeJahr: 12 * R.bezug / 3 + R.famWK, hoechstJahr: 12 * R.bbgKV + R.famWK, satz, summeMehr: r.years.reduce((t, y) => t + y.kvKap.mehr, 0), pkv: inp.kvArt === 'pkv' };
   }
 
@@ -2926,7 +2941,7 @@ details.exp .expbody{display:grid;gap:12px}
       art: 'aufhebung', sperreVerhaengt: true,
       abfindung: 180000, auszahlung: '2028-01',
       kvArt: 'gkv', angestelltFreiwillig: true,
-      kvRuhenModus: 'auto', kvRuhenManuellKV: '', kvRuhenManuellPV: '', kvRuhenManuellKG: false, kvRuhenManuellMonate: '', kvRuhenManuellGesamt: '',
+      kvRuhenModus: 'auto', kvRuhenManuellKV: '', kvRuhenManuellPV: '', kvRuhenManuellKG: false, kvRuhenManuellMonate: '', kvRuhenManuellGesamt: '', kinderAb2Unter25: 0,
       lebenshaltung: 3500, renteBeginnAlter: 67,
       nachMonate: 12,                                   // mögliche Nachzahlung nach § 207 SGB VI: 12 Monate (Betrag wird optimiert)
       assets: defaultAssets()
@@ -2967,10 +2982,12 @@ const RY = y => { C.setEntwurf(S.steuerEntwurf); return C.rYear(+y || +S.startYe
 function kvManGrenzen(src){
   src = src || S; let y = +src.startYear || 2027;
   if (src.endeAV) { try { const q = Math.floor(C.ym(src.endeAV) / 12); if (isFinite(q) && q > 1900) y = q; } catch (e) {} }
-  const r = RY(y), z = +src.zusatz || 0, kinder = +src.kinder || 0, bbg = r.bbgKV, klSatz = r.pvKinderlos || 0;
-  return { jahr: y, bbg, zusatz: z, kinder, kvErmSatz: r.kvErm, kvSatz: r.kv, pvSatz: r.pv, klSatz,
-    kvErmRate: r.kvErm + z, kvAllgRate: r.kv + z, pvKinderlosRate: r.pv + klSatz, pvMitKindernRate: r.pv,
-    kvErm: bbg * (r.kvErm + z), kvAllg: bbg * (r.kv + z), pvKinderlos: bbg * (r.pv + klSatz), pvMitKindern: bbg * r.pv };
+  const r = RY(y), z = +src.zusatz || 0, kinder = +src.kinder || 0, bbg = r.bbgKV;
+  const klSatz = r.pvKinderlos || 0, ab2 = Math.max(0, Math.min(4, Math.round(+src.kinderAb2Unter25 || 0))), abschlag = PV_KIND_ABSCHLAG * ab2;
+  const b = ym(src.geburt || '1900-01'), tRef = y * 12 + 6, klBase = (tRef >= b + 277) ? klSatz : 0;
+  return { jahr: y, bbg, zusatz: z, kinder, kvErmSatz: r.kvErm, kvSatz: r.kv, pvSatz: r.pv, klSatz: klBase,
+    kvErmRate: r.kvErm + z, kvAllgRate: r.kv + z, pvKinderlosRate: r.pv + klBase, pvMitKindernRate: Math.max(0, r.pv - abschlag),
+    kvErm: bbg * (r.kvErm + z), kvAllg: bbg * (r.kv + z), pvKinderlos: bbg * (r.pv + klBase), pvMitKindern: bbg * Math.max(0, r.pv - abschlag) };
 }
 function kvManMaxText(which, src){
   const g = kvManGrenzen(src), p = x => Number((x * 100).toFixed(2)).toLocaleString('de-DE') + ' %';
@@ -3033,6 +3050,7 @@ const TIPS={
  verheiratet:{t:'Gilt für Ehe und eingetragene Lebenspartnerschaft. Verheiratete können zusammen oder getrennt veranlagt werden (Splittingtarif, doppelte Freibeträge); der Rechner vergleicht beides, wenn die Veranlagungsart auf „Optimieren“ steht. Der Haken schaltet außerdem Felder für den Ehepartner frei (Einkommen, Familienversicherung).',s:['estg_32a']},
  kinderVorhanden:{t:'Kinder beeinflussen mehrere Teile der Rechnung: Kindergeld bzw. Kinderfreibetrag (Günstigerprüfung), den ALG-Satz (67 % statt 60 %), den Pflegeversicherungsbeitrag (kein Zuschlag für Kinderlose) sowie Solidaritätszuschlag und Kirchensteuer, die von der Einkommensteuer nach Abzug der Kinderfreibeträge berechnet werden. Standard: Nein.',s:['estg_31','estg_32','estg_51a','sgb3_153','sgb11_55']},
  kinder:{t:'Anzahl der Kinder, für die Kindergeld bezogen wird. Je Kind rechnet der Rechner mit dem Kindergeld der Konfigurationsdatei (je Monat) und dem Kinderfreibetrag (bei Zusammenveranlagung der volle Betrag für beide Eltern, sonst die Hälfte; die Übertragung des Freibetrags des anderen Elternteils ist nicht abgebildet). Das Finanzamt wählt automatisch das für dich günstigere.',s:['estg_31','estg_32']},
+ kinderAb2Unter25:{t:'Anzahl der Kinder unter 25 Jahren, die zugleich das 2. bis 5. Kind sind. Für jedes dieser Kinder sinkt der Pflegeversicherungsbeitrag um 0,25 Beitragssatzpunkte (§ 55 Abs. 3 SGB XI). Das erste Kind zählt nicht; Kinder ab 25 Jahren zählen nicht mehr. Der Kinderlosenzuschlag entfällt bei Eltern unabhängig vom Alter der Kinder; bei kinderlosen Mitgliedern wird er erst nach Ablauf des Monats fällig, in dem das Mitglied das 23. Lebensjahr vollendet.',s:['sgb11_55']},
  kistAn:{t:'Schaltet die Kirchensteuer ein. Sie wird als Prozentsatz der Einkommensteuer (nach Abzug der Kinderfreibeträge) berechnet, ist selbst als Sonderausgabe abziehbar (der Rechner iteriert das) und erhöht die Abgeltungsteuer auf Kapitalerträge (25 % ÷ (1 + 0,25 × Satz)). Standard: aus.',s:['estg_51a','estg_10']},
  kistLand:{t:'Der Satz beträgt in Baden-Württemberg und Bayern 8 %, sonst 9 % der Einkommensteuer. Die Sätze stehen in der Konfigurationsdatei und lassen sich dort ändern.',s:['estg_51a']},
  kistTeilerlass:{t:'Viele Kirchen erlassen auf formlosen Antrag nach dem Steuerbescheid etwa die Hälfte der Kirchensteuer, die auf die ermäßigt besteuerte Abfindung entfällt. Es gibt keinen Rechtsanspruch, die Praxis ist regional verschieden. Der Rechner erlässt 50 % auf den Abfindungsanteil, wenn du den Haken setzt. Standard: aus (vorsichtig).',s:['dp_kist']},
@@ -3330,6 +3348,7 @@ const SEC = [
   {k:'verheiratet', l:'Verheiratet / eingetragene Lebenspartnerschaft', type:'check'},
   {k:'kinderVorhanden', l:'Kinder vorhanden', type:'check', hint:'Kinder wirken über Kindergeld bzw. Kinderfreibetrag (Günstigerprüfung), den ALG-Satz von 67 %, den Wegfall des Pflegeversicherungs-Zuschlags für Kinderlose und Soli/Kirchensteuer.'},
   {k:'kinder', l:'Anzahl der Kinder (Kindergeld oder Kinderfreibetrag)', type:'int', min:1, show:s=>s.kinderVorhanden},
+  {k:'kinderAb2Unter25', l:'Davon Kinder unter 25, die das 2. bis 5. Kind sind (für den PV-Abschlag, 0–4)', type:'int', min:0, max:4, show:s=>s.kinder>1, hint:'§ 55 Abs. 3 SGB XI: Für das 2. bis 5. Kind, das noch unter 25 Jahre alt ist, sinkt der Pflegeversicherungsbeitrag um je 0,25 Beitragssatzpunkte. Das 1. Kind zählt nicht. Bei zwei Kindern unter 25 also 1 eintragen, bei drei Kindern 2 usw.'},
   {k:'kistAn', l:'Kirchensteuer zahlen', type:'check'},
   {k:'kistLand', l:'Bundesland (Kirchensteuersatz)', type:'sel', o:O([['standard','Alle außer Baden-Württemberg und Bayern: 9 %'],['BW','Baden-Württemberg: 8 %'],['BY','Bayern: 8 %']]), show:s=>s.kistAn},
   {k:'kistTeilerlass', l:'Teilerlass der Kirchensteuer auf die Abfindung (50 %) beantragen', type:'check', show:s=>s.kistAn, hint:'Viele Kirchen erlassen auf Antrag nach dem Steuerbescheid die Hälfte der Kirchensteuer, die auf die ermäßigt besteuerte Abfindung entfällt. Kein Rechtsanspruch, regional verschieden. Standard: aus (vorsichtig).'},
@@ -3670,7 +3689,7 @@ const STEPS=[
 const KERN=new Set(['verheiratet','kinderVorhanden','kinder','kistAn','kistLand','spouseGkv','steuerEntwurf','geburt','steuerklasse','spouseZve','veranlagung','startYear','horizonYears',
  'beschaeftigtSeit','bruttoMonat','bonusJahr','fristMonate','vertrag','art','sperreVerhaengt','sperreAusPruefung','sgAngedroht','sgBetrieblich','sgRechtmaessig',
  'endeAV','abfindung','auszahlung','freiMonate','freiFaktor','wgStunden','uebStunden','urlaubTage','wgModus','wgFreiNein','privatier','wgdMidi','wgdMidiNach','wgdMidiPct','wgPlusZeit','wgDrvFlex','wgDrvJahre','wgDrvWert',
- 'meldungModus','neuerJobAb','neuerJobBrutto','midiAn','midiBrutto','kvArt','zusatz','pkvBeitrag','angestelltFreiwillig','selbstzahlerSeitJahresbeginn','kvVorausPct','kvRestModus','kvGuthabenWert','kvRuhenModus','kvRuhenManuellKV','kvRuhenManuellPV','kvRuhenManuellKG','kvRuhenManuellMonate','kvRuhenManuellGesamt','selbstAn','gzAn','gzStart','gzAb','gzGewinn','gzPhase2','gzRestAlg','avdAn','avdBeitrag','avdLuecke',
+ 'meldungModus','neuerJobAb','neuerJobBrutto','midiAn','midiBrutto','kvArt','zusatz','pkvBeitrag','angestelltFreiwillig','selbstzahlerSeitJahresbeginn','kvVorausPct','kvRestModus','kvGuthabenWert','kinderAb2Unter25','kvRuhenModus','kvRuhenManuellKV','kvRuhenManuellPV','kvRuhenManuellKG','kvRuhenManuellMonate','kvRuhenManuellGesamt','selbstAn','gzAn','gzStart','gzAb','gzGewinn','gzPhase2','gzRestAlg','avdAn','avdBeitrag','avdLuecke',
  'renteArt','renteBetrag','renteMax','bavMoeglich','bavBetrag','nachMonate','nachBetrag','renteBeginnAlter','kbrBetrag','gewinnBetrag','wkBisher','abzugJahr','hwArbeit.0','hwArbeit.1','hwArbeit.2','hwArbeit.3','hwArbeit.4','hhDienst.0','hhDienst.1','hhDienst.2','hhDienst.3','hhDienst.4','liqModell',
  'assets.thes.betrag','assets.thes.rendite','assets.aus.betrag','assets.aus.rendite','assets.fg.betrag','assets.fg.zins','lebenshaltung']);
 const UI_KEY='abfopt.ui18';
