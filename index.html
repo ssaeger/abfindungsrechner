@@ -810,7 +810,7 @@ details.exp .expbody{display:grid;gap:12px}
             if (puffer <= 31 && aT >= E + 11) warnings.push('Punktlandung bei der Arbeitslosmeldung (' + dur + ' Monate ALG): Fristenpuffer nur ' + Math.max(0, Math.round(puffer)) + ' Tag(e) bei Versicherungszeit bzw. Alter. Antrag am genau geplanten Tag stellen, Arbeitssuchendmeldung rechtzeitig, am Stichtag nicht krank sein.');
           }
         }
-        if (ins30 - 12 <= 1 && aT >= E + 11) warnings.push('Rahmenfrist fast ausgeschöpft: Der Antrag darf höchstens bis zum 19. Monat nach Beschäftigungsende gestellt werden, sonst entfällt der ALG-Anspruch ganz.');
+        if (ins30 - 12 <= 1 && aT >= E + 11) warnings.push('Rahmenfrist fast ausgeschöpft: Der Antrag darf höchstens bis zum 18. Monat nach Beschäftigungsende gestellt werden, sonst entfällt der ALG-Anspruch ganz.');
         const lastD = ymdOfDn(SP_dn - 1);
         dispo = aDn > dnOf(lastD.y + 1, lastD.m, lastD.d);          // Ereignis liegt länger als ein Jahr zurück: Antrag frühestens am Tag nach dem Jahrestag (ein Jahr + 1 Tag)
         sperreAktiv = sperre && !dispo;
@@ -1616,11 +1616,11 @@ details.exp .expbody{display:grid;gap:12px}
       } else payList = [ym(inp.auszahlung)];
       let meldList;
       if (F.meldung) {
-        const set = new Set(fast ? [e + 1, e + 13] : [e + 1, e + 2, e + 3, e + 4, e + 6, e + 9, e + 12, e + 13, e + 14, e + 16, e + 19]);
-        for (const a of [50, 55, 58]) { const idx = birth + a * 12; if (idx > e && idx <= e + 19) set.add(idx); }
-        for (let t = e + 1; t <= e + 19; t++) if (t % 12 === 0) set.add(t);
+        const set = new Set(fast ? [e + 1, e + 13] : [e + 1, e + 2, e + 3, e + 4, e + 6, e + 9, e + 12, e + 13, e + 14, e + 16, e + 18]);
+        for (const a of [50, 55, 58]) { const idx = birth + a * 12; if (idx > e && idx <= e + 18) set.add(idx); }
+        for (let t = e + 1; t <= e + 18; t++) if (t % 12 === 0) set.add(t);
         meldList = [null].concat([...set].sort((a, b) => a - b));
-        const exact = T => { if (Math.abs(T - Math.round(T)) > 1e-6 && T > e && T <= e + 19) meldList.push({ i: Math.floor(T + 1e-9), t: T }); };
+        const exact = T => { if (Math.abs(T - Math.round(T)) > 1e-6 && T > e && T <= e + 18) meldList.push({ i: Math.floor(T + 1e-9), t: T }); };
         exact(dispoTFor(inp, e, inp.freiUnwiderruflich ? eW : e));
         for (const a of [50, 55, 58]) { const bp = parseDate(inp.geburt); exact(tOfDn(dnOf(bp.y + a, bp.m, bp.d || 1))); }
       } else meldList = [meldLocked(inp, e)];
@@ -2055,7 +2055,7 @@ details.exp .expbody{display:grid;gap:12px}
         if ((decSt === 'alg' || decSt === 'sperre') && d.meldIdx != null) {
           if (r.algInfo && r.algInfo.start <= Y * 12 + 11 && (Y + 1) * 12 > r.algInfo.start)
             tryAction(Y, 'Vom ALG abmelden und den Bezug erst ab 01/' + (Y + 1) + ' wieder aufnehmen', 'Abmeldung zum 30.11.' + Y + ' (nach Anspruchsbescheid), Vorauszahlung bis 15.12.' + Y + ', Wiederanmeldung zum 01.01.' + (Y + 1), inp, Object.assign({}, d, { resumeIdx: (Y + 1) * 12 }), 'Anspruch und Dauer bleiben erhalten (Anspruch gilt vier Jahre). Kasse muss das Guthaben stehen lassen oder zurückzahlen.');
-          if ((Y + 1) * 12 <= e + 19 && d.meldIdx < (Y + 1) * 12)
+          if ((Y + 1) * 12 <= e + 18 && d.meldIdx < (Y + 1) * 12)
             tryAction(Y, 'Arbeitslosmeldung erst zum 01.01.' + (Y + 1), 'Keine Meldung vor 01.01.' + (Y + 1) + '; Arbeitssuchendmeldung trotzdem 3 Monate vor Ende', inp, Object.assign({}, d, { meldIdx: (Y + 1) * 12, resumeIdx: null }), 'Prüfe Alters- und Fristenstufen (Punktlandung möglich).');
         }
         if ((decSt === 'job1' || decSt === 'job2') && !inp.angestelltFreiwillig && e > Y * 12 + 10 && Y * 12 + 10 >= ym(inp.vertrag))
@@ -3154,7 +3154,7 @@ const TIPS={
  kvKapBrutto:{t:'Ungünstiger Fall für freiwillig Versicherte: Die Kasse setzt Ausschüttungen und Vorabpauschalen der Fonds ohne Teilfreistellung an, weil Beiträge „ohne Rücksicht auf die steuerliche Behandlung“ bemessen werden (§ 3 Abs. 1 Beitragsverfahrensgrundsätze Selbstzahler). Ohne Haken rechnet der Rechner wie der Steuerbescheid (nach Teilfreistellung). Wie deine Kasse vorgeht, bitte schriftlich erfragen.',s:['sgb5_240']},
  zeitDatum:{t:'Eigenes Auszahlungsdatum für Überstunden, Urlaubsabgeltung und Arbeitszeitkonto. Fällig sind sie mit dem Ausscheiden; eine spätere Zahlung braucht eine schriftliche Vereinbarung mit dem Arbeitgeber. Steuerlich zählt das Jahr der Zahlung (sonstiger Bezug). Für die Urlaubsabgeltung gilt in der Sozialversicherung die anteilige Jahres-Beitragsbemessungsgrenze des Zahljahres; nach dem 31. März des Folgejahres ohne Beschäftigung im Zahljahr fallen keine Beiträge an. Überstunden bleiben beitragspflichtig (laufendes Entgelt). Das Arbeitslosengeld ruht für die Zeit des abgegoltenen Urlaubs unabhängig vom Zahlungstermin.',s:['sgb4_23a','sgb3_157']},
  zeitModus:{t:'Wann Überstunden, Urlaubsabgeltung und Arbeitszeitkonto ausgezahlt werden: Regelfall mit dem letzten Gehalt (fällig mit dem Ausscheiden), zusammen mit der Abfindung oder an einem anderen Datum. Mit Haken bei „Optimieren“ sucht der Rechner den besten Termin (Ende, mit der Abfindung, Januar und April des Folgejahres, eingegebenes Datum). Die Auszahlung später im Folgejahr verschiebt die Steuer, nicht aber die Sozialversicherungspflicht der Überstunden; Einmalzahlungen nach dem 31. März des Folgejahres sind sozialversicherungsfrei, weil dann keine anteilige Jahres-Beitragsbemessungsgrenze mehr besteht.',s:['sgb4_23a']},
- meldungModus:{t:'Wann du dich arbeitslos meldest und das ALG beantragst. „Sofort“: am Tag nach dem letzten Arbeitstag. „Dispositionsjahr“: erst am Tag nach dem Jahrestag des letzten Arbeitstags (ein Jahr + 1 Tag); dann entfällt die Minderung der Anspruchsdauer wegen der Sperrzeit, Sperr- und Ruhenszeit liegen hinter dir, der Anspruch bleibt erhalten. Bis zur Beantragung bist du freiwillig oder privat versichert. Spätestens 19 Monate nach dem Ende muss der Antrag vorliegen (Rahmenfrist).',s:['sgb3_148','sgb3_143','sgb3_38','dp_dispo']},
+ meldungModus:{t:'Wann du dich arbeitslos meldest und das ALG beantragst. „Sofort“: am Tag nach dem letzten Arbeitstag. „Dispositionsjahr“: erst am Tag nach dem Jahrestag des letzten Arbeitstags (ein Jahr + 1 Tag); dann entfällt die Minderung der Anspruchsdauer wegen der Sperrzeit, Sperr- und Ruhenszeit liegen hinter dir, der Anspruch bleibt erhalten. Bis zur Beantragung bist du freiwillig oder privat versichert. Spätestens 18 Monate nach dem Ende muss der Antrag vorliegen (Rahmenfrist).',s:['sgb3_148','sgb3_143','sgb3_38','dp_dispo']},
  resumeMonat:{t:'Anspruch und Dauer des ALG entstehen mit dem Antrag, der Bezug kann später beginnen, wenn du dich zwischenzeitlich wieder abmeldest (zum Beispiel, um im Dezember Selbstzahler zu sein und die KV-Vorauszahlung abziehen zu können). Der Anspruch verfällt vier Jahre nach seiner Entstehung. Wenn du dich abmeldest, endet auch die Pflichtversicherung über die Agentur.',s:['sgb3_161','dp_dispo','dp_kvv']},
  neuerJobAb:{t:'Datum, ab dem du einen neuen Job hast. Ab da endet der ALG-Bezug; es gelten Gehalt und Sozialversicherung des neuen Jobs. Leer: kein neuer Job im Planungszeitraum.'},
  neuerJobBrutto:{t:'Bruttomonatsgehalt im neuen Job. Es zählt für Steuer, Sozialversicherung und die Krankenversicherung als Arbeitnehmer.'},
@@ -3308,7 +3308,7 @@ const GLOSS=[
 const MESSAGES = {
   ende: 'Es werden Beendigungsmonate rund um das Fristende geprüft (±3 Monate).',
   auszahlung: 'Es werden das Beendigungsjahr und die zwei Folgejahre als Zufluss geprüft.',
-  meldung: 'Es werden sofortige Meldung, jeder Monat bis 19 Monate nach Ende und „keine Meldung“ geprüft.',
+  meldung: 'Es werden sofortige Meldung, jeder Monat bis 18 Monate nach Ende und „keine Meldung“ geprüft.',
   kvVoraus: 'Geprüft werden 0 bis 100 % des zulässigen Höchstbetrags, entweder im Beendigungsjahr oder im Jahr der Abfindungszahlung (die Vorauszahlung ist nur in einem Jahr möglich, soweit dort keine Pflichtversicherung besteht).',
   rente: 'Geprüft werden 0 bis 100 % des freien Höchstbetrags (begrenzt durch die Obergrenze unten), getrennt für das Beendigungsjahr und das Jahr der Abfindungszahlung. Bei der gesetzlichen Rente unter 50 Jahren begrenzt zusätzlich die Zahl der Monate ohne Pflichtbeitrag (je Monat höchstens der Höchstbeitrag).',
   bav: 'Es werden 0 bis 100 % des steuerfreien Rahmens geprüft (4 % der Beitragsbemessungsgrenze je Kalenderjahr des Arbeitsverhältnisses, höchstens zehn, plus der noch freie laufende Rahmen von 8 %).',
@@ -4392,8 +4392,8 @@ function openWizard(sel){
     }
     if(W.step===2){
       const opts=[['sofort','Sofort: am Tag nach dem letzten Arbeitstag'],['dispo','Dispositionsjahr: am Tag nach dem Jahrestag des letzten Arbeitstags (ein Jahr + 1 Tag)'],['datum','Eigenes Datum'],['nie','Keine Arbeitslosmeldung']];
-      body.appendChild(fld('Arbeitslosmeldung und ALG-Antrag',selEl(opts,u.meldMode,v=>{ u.meldMode=v; if(v==='datum'&&!u.meldDatum) u.meldDatum=C.dateOfT(C.tOfDn(z.E_dn)); }),'Der Antrag kann frühestens nach dem Ende des Arbeitsverhältnisses wirken. Spätestens 19 Monate danach muss er vorliegen, sonst entfällt der Anspruch (Rahmenfrist). Arbeitsuchend melden musst du dich unabhängig davon spätestens drei Monate vor dem Ende.',u.meldMode!==b0.ui.meldMode));
-      if(u.meldMode==='datum') body.appendChild(fld('Antragsdatum',dateEl(u.meldDatum,{min:C.dateOfT(C.tOfDn(z.E_dn)),max:C.dateOfT(C.tOfDn(z.E_dn)+19)},v=>{ if(v) u.meldDatum=v; }),'Frühestens der Tag nach dem letzten Arbeitstag, spätestens 19 Monate danach.',u.meldDatum!==b0.ui.meldDatum));
+      body.appendChild(fld('Arbeitslosmeldung und ALG-Antrag',selEl(opts,u.meldMode,v=>{ u.meldMode=v; if(v==='datum'&&!u.meldDatum) u.meldDatum=C.dateOfT(C.tOfDn(z.E_dn)); }),'Der Antrag kann frühestens nach dem Ende des Arbeitsverhältnisses wirken. Spätestens 18 Monate danach muss er vorliegen, sonst entfällt der Anspruch (Rahmenfrist). Arbeitsuchend melden musst du dich unabhängig davon spätestens drei Monate vor dem Ende.',u.meldMode!==b0.ui.meldMode));
+      if(u.meldMode==='datum') body.appendChild(fld('Antragsdatum',dateEl(u.meldDatum,{min:C.dateOfT(C.tOfDn(z.E_dn)),max:C.dateOfT(C.tOfDn(z.E_dn)+18)},v=>{ if(v) u.meldDatum=v; }),'Frühestens der Tag nach dem letzten Arbeitstag, spätestens 18 Monate danach.',u.meldDatum!==b0.ui.meldDatum));
       if(u.meldMode!=='nie'&&r.algInfo){ const minR=C.dateOfT(Math.max(r.algInfo.start,C.tOfDn(r.algInfo.antragDn))+(r.algInfo.pause?0:1/31)); body.appendChild(fld('ALG-Bezug beginnt erst ab (Abmelden und später wieder anmelden, Datum; leer = sofort nach dem Antrag)',dateEl(u.resumeDatum,{min:C.dateOfT(C.tOfDn(r.algInfo.startDn)+1/31),max:C.dateOfT(C.tOfDn(r.algInfo.antragDn)+48-1/31)},v=>{ u.resumeDatum=v; }),'Der Anspruch verfällt vier Jahre nach seiner Entstehung. Frühestens nach dem möglichen Beginn (Antrag, Ruhens- und Sperrzeit). Der Haken „leer“: Datum löschen.',u.resumeDatum!==b0.ui.resumeDatum)); }
       body.appendChild(el('div','sec-hint','Ruhenszeit '+z.ruhenDays+' Tage, Sperrzeit '+(r.sperrWochen||0)+' Wochen, ALG-Beginn '+(r.algInfo?C.fmtDn(r.algInfo.startDn):'–')+', Bezugsdauer '+(r.algInfo?(Math.round(r.algInfo.dauer*10)/10).toString().replace('.',',')+' Monate':'–')+'.'));
     }
