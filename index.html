@@ -1350,11 +1350,15 @@ details.exp .expbody{display:grid;gap:12px}
       let rest = Nord + (joint ? spouse : 0) - sa.total - saStud - abzX;
       // Zusammenballung: Einkünfte des Jahres (mit Abfindung) müssen höher sein als ohne die Beendigung. Maßstab: Vorjahr, ungestörte Fortsetzung (Jahresgehalt bei Fortsetzung) oder der höhere Wert.
       const hypN = Math.max(0, bruttoM * 12 - R.wk), cmpBase = inp.zbBasis === 'fortsetzung' ? hypN : inp.zbBasis === 'hoeher' ? Math.max(prevN, hypN) : prevN;
-      const fuenf = !inp.fuenftelAus && Aerm > 0 && (Ntot + (inp.zbAlg ? algPaid : 0)) > cmpBase;
-      if (Aext > 0) eff.fuenftel = fuenf;
-      if (sEff > 0 && !tolOk) eff.fuenftel = null;
       const pauschK = joint ? 2 * R.sparerPausch : R.sparerPausch;
       const Kbase = Math.max(0, K - pauschK);
+      // Zusammenballung getrennt prüfen: Im Abgeltungsteuerpfad bleiben Kapitalerträge außerhalb des Tarifs;
+      // im Tarifpfad (Günstigerprüfung) gehören sie zu den Einkünften und können die Fünftelregelung auslösen.
+      const fuenfBasis = !inp.fuenftelAus && Aerm > 0 && (Ntot + (inp.zbAlg ? algPaid : 0)) > cmpBase;
+      const fuenfKap = !inp.fuenftelAus && Aerm > 0 && (Ntot + Kbase + (inp.zbAlg ? algPaid : 0)) > cmpBase;
+      const fuenf = fuenfBasis || fuenfKap;
+      if (Aext > 0) eff.fuenftel = fuenf;
+      if (sEff > 0 && !tolOk) eff.fuenftel = null;
       const kids = +inp.kinder || 0;
       const kk = inp.kistAn ? (inp.kistSatz != null && inp.kistSatz !== '' ? +inp.kistSatz : (KIST[inp.kistLand] != null ? KIST[inp.kistLand] : KIST.standard)) : 0;
       const ctx = { kfb: kids > 0 ? (joint ? 1 : 0.5) * R.kinderfreibetrag * kids : 0, kgJahr: kids * R.kindergeld * 12, kist: kk, erlass: inp.kistTeilerlass ? 0.5 : 0 };
@@ -1372,13 +1376,13 @@ details.exp .expbody{display:grid;gap:12px}
         const f_ = Math.min(avdB, AVD.foerderMax);
         avdZ = avdB >= AVD.minBeitrag ? AVD.z1 * Math.min(f_, AVD.stufe1) + AVD.z2 * Math.max(0, f_ - AVD.stufe1) + Math.min(AVD.kind * avdKinder, f_) : 0;
         avdSA = f_ + avdZ;
-        const tx_ = r_ => Math.min(TF(r_, Aerm, algPV, joint, fuenf).total + abg, TF(r_ + Kbase, Aerm, algPV, joint, fuenf).total);
+        const tx_ = r_ => Math.min(TF(r_, Aerm, algPV, joint, fuenfBasis).total + abg, TF(r_ + Kbase, Aerm, algPV, joint, fuenfKap).total);
         const vorteil = tx_(rest) - tx_(rest - avdSA);
         if (vorteil > avdZ + 0.005) { rest -= avdSA; avdAbzug = true; avdSt = vorteil - avdZ; }
       }
       avdPrev = avdBer;
-      const tA = TF(rest, Aerm, algPV, joint, fuenf);
-      const tB = TF(rest + Kbase, Aerm, algPV, joint, fuenf);
+      const tA = TF(rest, Aerm, algPV, joint, fuenfBasis);
+      const tB = TF(rest + Kbase, Aerm, algPV, joint, fuenfKap);
       // Verlustrücktrag (§ 10d Abs. 1 EStG, Regelfall): zuerst in das Vorjahr, der Rest in das zweite Vorjahr, jeweils bis zu dessen Gesamtbetrag der Einkünfte und vor den Sonderausgaben.
       // Auf Antrag entfällt der Rücktrag insgesamt (§ 10d Abs. 1 Satz 6 EStG, Eingabe verlustRuecktrag = false); dann wird alles vorgetragen. Die Erstattung für die Vorjahre fließt mit dem Bescheid des Verlustjahres (hier: in dessen Jahresabrechnung).
       // Mit Günstigerprüfung (§ 32d Abs. 6 EStG) gehören die Kapitalerträge zu den Einkünften: Der Verlust wird zuerst mit ihnen ausgeglichen, nur der Rest geht zurück bzw. vor.
@@ -1388,11 +1392,12 @@ details.exp .expbody{display:grid;gap:12px}
       const rtA = lossA > 0 ? rtTry(lossA, false) : { er: 0 }, rtB = lossB > 0 ? rtTry(lossB, false) : { er: 0 };
       let userTax, usedAbg;
       if (tA.total + abg - rtA.er <= tB.total - rtB.er) { userTax = tA; usedAbg = true; } else { userTax = tB; usedAbg = false; }
+      const fuenfUsed = usedAbg ? fuenfBasis : fuenfKap;
       { const L = usedAbg ? lossA : lossB, rr = L > 0 ? rtTry(L, true) : { er: 0, used: 0, rest: 0 }; rueck = rr.used; rueckErst = rr.er; lossNew = rr.rest; Lcarry += lossNew; }
       // Mehrsteuer, wenn in diesem Jahr zusätzlich x Euro als Erstattungsüberhang zu versteuern wären (für die Bewertung eines restlichen KV-Guthabens am Ende des Planungszeitraums)
-      lastTaxFn = x => Math.min(TF(rest + x, Aerm, algPV, joint, fuenf).total + abg, TF(rest + x + Kbase, Aerm, algPV, joint, fuenf).total);
+      lastTaxFn = x => Math.min(TF(rest + x, Aerm, algPV, joint, fuenfBasis).total + abg, TF(rest + x + Kbase, Aerm, algPV, joint, fuenfKap).total);
       let taxTotal = userTax.total + (usedAbg ? abg : 0);
-      rtFn[Y] = x => Math.min(TF(rest - x, Aerm, algPV, joint, fuenf).total + abg, TF(rest - x + Kbase, Aerm, algPV, joint, fuenf).total);
+      rtFn[Y] = x => Math.min(TF(rest - x, Aerm, algPV, joint, fuenfBasis).total + abg, TF(rest - x + Kbase, Aerm, algPV, joint, fuenfKap).total);
       rtGdE[Y] = Math.max(0, Ntot - lossUse); rtUsed[Y] = 0;
       if (avdAbzug) taxTotal += avdZ;      // § 10a Abs. 2 EStG: Die Zulage wird der Steuer hinzugerechnet, sie fließt in das Depot
       avdDepot = avdDepot * (1 + avdR) + avdB + avdZ; avdSumB += avdB; avdSumZ += avdZ; gzTotal += gzPaid;
@@ -1414,12 +1419,12 @@ details.exp .expbody{display:grid;gap:12px}
       // Beide Seiten jeweils mit der günstigeren Behandlung der Kapitalerträge (Abgeltungsteuer oder Tarif).
       const taxWith = userTax.total + (usedAbg ? abg : 0);
       const restNoAbf = rest - Aord + (wages > 0 ? 0 : WK - wkAct);
-      const noAbf = Math.min(TF(restNoAbf, kbr + wgA, algPV, joint, fuenf && (kbr + wgA) > 0).total + abg, TF(restNoAbf + Kbase, kbr + wgA, algPV, joint, fuenf && (kbr + wgA) > 0).total);
+      const noAbf = Math.min(TF(restNoAbf, kbr + wgA, algPV, joint, fuenfBasis && (kbr + wgA) > 0).total + abg, TF(restNoAbf + Kbase, kbr + wgA, algPV, joint, fuenfKap && (kbr + wgA) > 0).total);
       let taxWithoutFuenf = taxWith;
-      if (Aerm > 0 && fuenf) taxWithoutFuenf = Math.min(TF(rest, Aerm, algPV, joint, false).total + abg, TF(rest + Kbase, Aerm, algPV, joint, false).total);
+      if (Aerm > 0 && fuenfUsed) taxWithoutFuenf = Math.min(TF(rest, Aerm, algPV, joint, false).total + abg, TF(rest + Kbase, Aerm, algPV, joint, false).total);
       const abfTax = abfNet > 0 ? Math.max(0, taxWith - noAbf) : 0;
       const abfTaxOhne = abfNet > 0 ? Math.max(0, taxWithoutFuenf - noAbf) : 0;
-      const fuenfSaving = Aerm > 0 && fuenf ? Math.max(0, taxWithoutFuenf - taxWith) : 0;
+      const fuenfSaving = Aerm > 0 && fuenfUsed ? Math.max(0, taxWithoutFuenf - taxWith) : 0;
       const algNeutral = rest < 0 && algPV > 0 ? Math.min(algPV, -rest) : 0;
       // Liquidität: Der Arbeitgeber behält die Lohnsteuer auf die Abfindung ohne Fünftelregelung ein (seit 2025 kann er sie nicht mehr berücksichtigen); die Entlastung kommt erst mit dem Steuerbescheid.
       // Bei Steuerklasse VI (z. B. bei verspäteter Zahlung im Folgejahr) wird ein fester Satz von 42 bzw. 45 % einbehalten.
@@ -1485,7 +1490,7 @@ details.exp .expbody{display:grid;gap:12px}
       const zvEOhne = restUsed - (userTax.kistAbz || 0) - (userTax.kfbAbz || 0), zvEGes = zvEOhne + Aerm;
       const kvBasisPre = prepay * prepayRatio;
       const avdY = { an: avdOn && Y >= AVD.ab, ber: avdBer, grund: avdGrund, beitrag: avdB, zulage: avdZ, sa: avdSA, abzug: avdAbzug, steuer: avdSt, foerderung: avdZ + avdSt, depot: avdDepot };
-      const det = { avd: avdY, abzug: abzX, erm35, erm35Moegl, erm35Neben, hwArbeit: hwY, hhDienst: hhY, zvEGes, zvEOhne, kvBasisPrepay: kvBasisPre, kvBasisLaufend: kvBasis - kvBasisPre, joint, married, spouse, wages, WK, abfBrutto: abfGross, bav: bavAmt, abfNet, Aext, Aord, kbr, wgA, zkW, wgLump, Ntot, prevN, zusammenballung: Ntot > prevN, fuenftelAus: !!inp.fuenftelAus, fuenf, Nord, ueberhang,
+      const det = { avd: avdY, abzug: abzX, erm35, erm35Moegl, erm35Neben, hwArbeit: hwY, hhDienst: hhY, zvEGes, zvEOhne, kvBasisPrepay: kvBasisPre, kvBasisLaufend: kvBasis - kvBasisPre, joint, married, spouse, wages, WK, abfBrutto: abfGross, bav: bavAmt, abfNet, Aext, Aord, kbr, wgA, zkW, wgLump, Ntot, prevN, zusammenballung: fuenfBasis || fuenfKap, fuenftelAus: !!inp.fuenftelAus, fuenf: fuenfUsed, fuenfBasis, fuenfKap, Nord, ueberhang,
         anRV, agRV, renteAmt, nachAmt, avTotal: anRV + renteAmt + nachAmt, avCap: R.avHoechst * (joint ? 2 : 1), saAv: sa.av, kvBasis, zuschuss, refund, kvNet: Math.max(0, kvNet), alvAN: anALV, sonstige: inp.sonstigeVorsorge,
         capSonst: (employedMonths > 0 ? R.sonstigMit : R.sonstigOhne) * (joint ? 2 : 1), saKvSonst: sa.kvSonst, saTotal: sa.total, rest, restUsed, algPaid, algPV, pauschRest,
         zinsFg, distA, distT, vorabPrev, vorabNew, gains, K, KincTax, Kbase, pauschK, abgT, abg, usedAbg, taxA: tA.total, taxB: tB.total, estUsed: userTax.est, soliUsed: userTax.soli, kistUsed: userTax.kist, kgUsed: userTax.kg, kfbAbz: userTax.kfbAbz, kistAbz: userTax.kistAbz, soliBaseEst: userTax.soliBase, kindergeld: kgCash, kistSatz: kk, kids, estOhneFuenf: userTax.ohneFuenftel,
@@ -1493,7 +1498,7 @@ details.exp .expbody{display:grid;gap:12px}
       const kapWert = yy => (Khist[yy] != null ? Khist[yy] : Kinit);
       const kvKap = { jahrH1: kapJahrAt(Y * 12), jahrH2: kapJahrAt(Y * 12 + 11), wechselMonat: kapLaufend ? 0 : kapNachweisM, kapH1: kapWert(kapJahrAt(Y * 12)), kapH2: kapWert(kapJahrAt(Y * 12 + 11)), mehr: kapMehr, freiwMon, laufend: kapLaufend, K };
       years.push({ year: Y, avd: avdY, avdBeitrag: avdB, avdZulage: avdZ, avdSteuer: avdSt, gz: gzPaid, zvEGes, zvEOhne, zvEErm: Aerm, abzug: abzX, hwArbeit: hwY, hhDienst: hhY, erm35, erm35Moegl, erm35Neben, rvFw, kvKap, guthJob, rechtsstand: rechtsstand(Y), studCost, verlustAus: lossUse, verlustNeu: lossNew, verlustRueck: rueck, verlustRueckErst: rueckErst, verlustEnde: Lcarry, wkAct, wkAnsatz: WK, mrows: MR, extra, sonder: sonderY, anRVtot: anRV, anALVtot: anALV, anKVtot: anKVgkv, det, wStart, minijobNet, zuschuss, lebenshaltungJahr: inp.lebenshaltung * 12, etfWachstum: bt * (A.thes.rendite - A.thes.aussch) + baa * (A.aus.rendite - A.aus.aussch), kvGuthabenEnde: G + gQueue.filter(q => !q.done).reduce((t, q) => t + q.amt, 0), kvGuthabenVerbraucht: covYear, kvGuthabenEingezahlt: prepay, abfBrutto: abfGross, abfTax, abfTaxOhne, abfTaxRate: abfNet > 0 ? abfTax / abfNet : 0, abfTaxRateOhne: abfNet > 0 ? abfTaxOhne / abfNet : 0, abfNetto: abfNet > 0 ? abfNet - abfTax : 0, kvBase: owedBase, kvMax: kvMaxY, kvAllowed, renteHead: headR, wages, zkW, wgLump, wgA, famZ, selbst: selbstInc, lstAbzug, liqOut, liqIn, abfindung: abfNet, kbr, gewinn: gains, alg: algPaid, kapital: K, kapitalBar: Kinc, vorab: vorabNew, balThes: bal.thes, balAus: bal.aus, balFg: bal.fg, nach: nachAmt, tax: taxTotal, est: userTax.est, soli: userTax.soli, kist: userTax.kist, kindergeld: kgCash, abg: usedAbg ? abg : 0,
-        svAN: anRV + anALV + anKVgkv, kvCash: cashKV, kvLaufend: cashKV - prepay, kvPrepay: prepay, rente: renteAmt, bav: bavAmt, zvE: rest, fuenftel: fuenf, fuenfSaving, cash, W, sa: sa.total, refund, ueberhang, algNeutral });
+        svAN: anRV + anALV + anKVgkv, kvCash: cashKV, kvLaufend: cashKV - prepay, kvPrepay: prepay, rente: renteAmt, bav: bavAmt, zvE: rest, fuenftel: fuenfUsed, fuenfSaving, cash, W, sa: sa.total, refund, ueberhang, algNeutral });
       prevN = Ntot;
     }
     for (const q of gQueue) if (!q.done) { G += q.amt; q.done = true; }
@@ -2603,10 +2608,11 @@ details.exp .expbody{display:grid;gap:12px}
     // 2 Zusammenballung
     if (D.abfNet > 0 || D.kbr > 0 || D.wgA > 0) {
       const ok = D.fuenf;
-      const rows = [R_('Einkünfte im Jahr ' + y.year + ' (mit Abfindung)', D.Ntot), R_('Einkünfte im Vorjahr (Vergleichsmaßstab)', D.prevN)];
+      const rows = [R_('Einkünfte im Jahr ' + y.year + ' ohne Kapitalerträge (mit Abfindung)', D.Ntot), R_('Einkünfte im Vorjahr (Vergleichsmaßstab)', D.prevN)];
+      if (D.Kbase > 0) rows.push(T_(D.usedAbg ? 'Die Kapitalerträge (' + nfD(D.Kbase) + ' €) werden mit Abgeltungsteuer besteuert und bleiben bei der Zusammenballung außer Betracht.' : 'Im Tarif berücksichtigte Kapitalerträge (Günstigerprüfung): ' + nfD(D.Kbase) + ' €; Einkünfte einschließlich Kapitalerträge: ' + nfD(D.Ntot + D.Kbase) + ' €.'));
       if (D.Aord > 0) rows.push(T_('Die Abfindung ist auf zwei Jahre aufgeteilt und wird deshalb normal besteuert, die Fünftelregelung entfällt.'));
       else if (D.fuenftelAus) rows.push(T_('Die Fünftelregelung ist für diese Probeberechnung abgeschaltet.'));
-      else rows.push(T_(D.zusammenballung ? 'Die Einkünfte sind höher als im Vorjahr: Die Abfindung ist „zusammengeballt“, die Fünftelregelung wird angewendet.' : 'Die Einkünfte sind nicht höher als im Vorjahr: keine Zusammenballung, die Fünftelregelung entfällt, die Abfindung wird voll besteuert.'));
+      else rows.push(T_(D.fuenf ? 'Die Einkünfte sind höher als im Vergleichsmaßstab: Die Abfindung ist „zusammengeballt“, die Fünftelregelung wird angewendet.' : 'Die Einkünfte sind nicht höher als im Vergleichsmaßstab: keine Zusammenballung, die Fünftelregelung entfällt, die Abfindung wird voll besteuert.'));
       steps.push({ title: 'Greift die Fünftelregelung?', rows, ok });
     }
     // 3 Sonderausgaben
